@@ -1,0 +1,89 @@
+# model: Arlec 9W 92mm Grid Connect Smart RGB+CCT LED Downlight - ALD295HA (CB2S(BK7231N,tuya version was 1.5.40) + BP5758D)
+
+substitutions:
+  device_name: arlec-downlight-ald295ha
+  friendly_name: Arlec ALD295HA
+  id_name: arlec_downlight
+#  light_name: Downlight  # Uncomment this line and change name under light entity to specifically name the light.
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  name_add_mac_suffix: true
+
+  # This will allow for (future) project identification,
+  # configuration and updates.
+  project:
+    name: esphome.arlec-ald295ha
+    version: "1.0"
+
+bk72xx:
+  board: cb2s
+  #  board: generic-bk7231n-qfn32-tuya
+
+dashboard_import:
+  package_import_url: github://taltlechdude/esphome-projects/arlec-downlight-ald295ha/project.yaml@main
+  import_full_config: false # or true
+
+logger:
+web_server:  
+captive_portal:
+mdns:
+api:
+ota:
+  platform: esphome
+
+wifi:
+  ap:
+    password: "12345678"
+
+
+bp5758d:
+  clock_pin: P26
+  data_pin: P24
+
+output:
+  - platform: bp5758d
+    id: output_red
+    channel: 3
+    current: 14
+    #max_power: 0.8
+  - platform: bp5758d
+    id: output_green
+    channel: 2
+    current: 14
+    #max_power: 0.8
+  - platform: bp5758d
+    id: output_blue
+    channel: 1
+    current: 14
+    #max_power: 0.8
+  - platform: bp5758d
+    id: output_cold
+    channel: 5
+    current: 24
+    max_power: 0.8
+  - platform: bp5758d
+    id: output_warm
+    channel: 4
+    current: 24
+    max_power: 0.8
+
+light:
+  - platform: rgbww
+    id: ${id_name}
+    name: None                # Set to name: "${light_name}" to specifically name the light
+    color_interlock: true
+    constant_brightness: true
+    cold_white_color_temperature: 6500 K
+    warm_white_color_temperature: 2700 K
+    red: output_red
+    green: output_green
+    blue: output_blue
+    cold_white: output_cold
+    warm_white: output_warm
+    restore_mode: RESTORE_DEFAULT_ON
+    gamma_correct: 1.5
+    default_transition_length: 0.5s
+    #max_brightness: 100%
+    #min_brightness: 10%
